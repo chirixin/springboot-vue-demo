@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gym.mapper.FoodItemMapper">
+    <select id="findAll" resultType="foodItem">
+        SELECT * FROM food_items ORDER BY name
+    </select>
+
+    <select id="selectById" parameterType="int" resultType="foodItem">
+        SELECT * FROM food_items WHERE id = #{id}
+    </select>
+
+    <select id="selectAvailableForMember" parameterType="int" resultType="foodItem">
+        SELECT *
+        FROM food_items
+        WHERE creator = 0 OR creator = #{memberAccount}
+        ORDER BY name
+    </select>
+
+    <insert id="insert" parameterType="foodItem" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO food_items (
+            name, calories_per_unit, protein_per_unit, carbs_per_unit,
+            fat_per_unit, fiber_per_unit, unit, default_quantity, creator, is_custom
+        ) VALUES (
+                     #{name}, #{caloriesPerUnit}, #{proteinPerUnit}, #{carbsPerUnit},
+                     #{fatPerUnit}, #{fiberPerUnit}, #{unit}, #{defaultQuantity}, #{creator}, #{isCustom}
+                 )
+    </insert>
+</mapper>
